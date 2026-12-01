@@ -1,11 +1,22 @@
 // File: util.ts
-// Fungsi pendukung untuk tahap Create
+// Fungsi pendukung untuk tahap Create dan Read
 
 // mencari indeks kost berdasarkan ID, hasil -1 jika tidak ada
 export function cariIndeksKost(idCari: string, kId: string[], n: number[]): number {
     let idx: number = -1; // -1 artinya tidak ditemukan
-    for (let i = 0; i < n[0]; i++) { // telusuri sebanyak data kost
+    for (let i = 0; i < n[0]!; i++) { // telusuri sebanyak data kost
         if (kId[i] === idCari) { // ID cocok
+            idx = i; // simpan indeksnya
+        }
+    }
+    return idx;
+}
+
+// mencari indeks pemesanan berdasarkan ID, hasil -1 jika tidak ada
+export function cariIndeksPesan(idCari: string, pId: string[], n: number[]): number {
+    let idx: number = -1; // -1 artinya tidak ditemukan
+    for (let i = 0; i < n[1]!; i++) { // telusuri sebanyak data pemesanan
+        if (pId[i] === idCari) { // ID cocok
             idx = i; // simpan indeksnya
         }
     }

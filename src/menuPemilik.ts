@@ -1,8 +1,11 @@
 // File: menuPemilik.ts
-// Submenu Pemilik Kost (tahap Create: hanya pilihan 1 yang aktif)
+// Submenu Pemilik Kost (tahap Read: pilihan 1, 2, 5, 6 aktif)
 
 import { bacaAngka } from "./input";
 import { tambahKost } from "./tambahKost";
+import { tampilKost } from "./tampilKost";
+import { lihatDetail } from "./lihatDetail";
+import { tampilPemesanan } from "./tampilPemesanan";
 
 export function menuPemilik(
     kId: string[], kNama: string[], kLok: string[], kHarga: number[],
@@ -26,7 +29,13 @@ export function menuPemilik(
         sub = bacaAngka("Masukkan pilihan:");
         if (sub === 1) {
             tambahKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
-        } else if (sub >= 2 && sub <= 9) { // fitur lain belum dibuat
+        } else if (sub === 2) {
+            tampilKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
+        } else if (sub === 5) {
+            lihatDetail(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
+        } else if (sub === 6) {
+            tampilPemesanan(pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
+        } else if (sub === 3 || sub === 4 || sub === 7 || sub === 8 || sub === 9) { // fitur lain belum dibuat
             console.log("Fitur belum tersedia");
         } else if (sub !== 0) { // selain 0 sampai 9
             console.log("Pilihan tidak tersedia");
