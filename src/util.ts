@@ -1,5 +1,45 @@
 // File: util.ts
-// Fungsi pendukung untuk tahap Create dan Read
+// Fungsi-fungsi pendukung sesuai flowchart: kecil, mengandung, cariIndeksKost,
+// cariIndeksPesan, tampilSatuKost, tampilSatuPesan
+
+// mengubah teks menjadi huruf kecil tanpa memakai toLowerCase()
+export function kecil(teks: string): string {
+    let hasil: string = ""; // penampung hasil
+    const besar: string = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // daftar huruf besar
+    const kecilStr: string = "abcdefghijklmnopqrstuvwxyz"; // daftar huruf kecil
+    for (let i = 0; i < teks.length; i++) { // telusuri tiap karakter
+        let c: string = teks[i]!; // ambil karakter ke-i
+        for (let j = 0; j < 26; j++) { // cocokkan dengan 26 huruf besar
+            if (c === besar[j]) { // jika huruf besar
+                c = kecilStr[j]!; // ganti dengan huruf kecilnya
+            }
+        }
+        hasil = hasil + c; // tambahkan ke hasil
+    }
+    return hasil;
+}
+
+// memeriksa apakah teks mengandung kata (tidak membedakan huruf besar/kecil)
+// tanpa memakai includes()
+export function mengandung(teks: string, kata: string): boolean {
+    const a: string = kecil(teks); // teks versi huruf kecil
+    const b: string = kecil(kata); // kata versi huruf kecil
+    const lenA: number = a.length; // panjang teks
+    const lenB: number = b.length; // panjang kata
+    let hasil: boolean = false; // awalnya dianggap tidak ditemukan
+    for (let i = 0; i <= lenA - lenB; i++) { // geser posisi awal pencocokan
+        let cocok: boolean = true; // anggap cocok dahulu
+        for (let j = 0; j < lenB; j++) { // bandingkan tiap karakter kata
+            if (a[i + j] !== b[j]) { // ada karakter berbeda
+                cocok = false; // berarti tidak cocok di posisi ini
+            }
+        }
+        if (cocok === true) { // seluruh karakter cocok
+            hasil = true; // kata ditemukan
+        }
+    }
+    return hasil;
+}
 
 // mencari indeks kost berdasarkan ID, hasil -1 jika tidak ada
 export function cariIndeksKost(idCari: string, kId: string[], n: number[]): number {

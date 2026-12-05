@@ -1,7 +1,9 @@
 // File: menuPenyewa.ts
-// Submenu Penyewa Kost (tahap Read: pilihan 3 dan 4 aktif)
+// Submenu Penyewa Kost (pilihan 0 sampai 4)
 
 import { bacaAngka } from "./input";
+import { cariKost } from "./cariKost";
+import { filterHargaKost } from "./filterHargaKost";
 import { lihatDetail } from "./lihatDetail";
 import { tambahPemesanan } from "./tambahPemesanan";
 
@@ -20,12 +22,14 @@ export function menuPenyewa(
         console.log("4. Pesan kamar kost");
         console.log("0. Kembali");
         sub = bacaAngka("Masukkan pilihan:");
-        if (sub === 3) {
+        if (sub === 1) {
+            cariKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
+        } else if (sub === 2) {
+            filterHargaKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
+        } else if (sub === 3) {
             lihatDetail(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
         } else if (sub === 4) {
             tambahPemesanan(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
-        } else if (sub === 1 || sub === 2) { // fitur lain belum dibuat
-            console.log("Fitur belum tersedia");
         } else if (sub !== 0) {
             console.log("Pilihan tidak tersedia");
         }

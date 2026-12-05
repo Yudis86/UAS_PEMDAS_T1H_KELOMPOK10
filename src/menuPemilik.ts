@@ -1,11 +1,16 @@
 // File: menuPemilik.ts
-// Submenu Pemilik Kost (tahap Read: pilihan 1, 2, 5, 6 aktif)
+// Submenu Pemilik Kost (pilihan 0 sampai 9)
 
 import { bacaAngka } from "./input";
 import { tambahKost } from "./tambahKost";
 import { tampilKost } from "./tampilKost";
+import { ubahKost } from "./ubahKost";
+import { hapusKost } from "./hapusKost";
 import { lihatDetail } from "./lihatDetail";
 import { tampilPemesanan } from "./tampilPemesanan";
+import { ubahPemesanan } from "./ubahPemesanan";
+import { hapusPemesanan } from "./hapusPemesanan";
+import { cariPemesanan } from "./cariPemesanan";
 
 export function menuPemilik(
     kId: string[], kNama: string[], kLok: string[], kHarga: number[],
@@ -31,12 +36,20 @@ export function menuPemilik(
             tambahKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
         } else if (sub === 2) {
             tampilKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
+        } else if (sub === 3) {
+            ubahKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
+        } else if (sub === 4) {
+            hapusKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, pKost, pStatus, n);
         } else if (sub === 5) {
             lihatDetail(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
         } else if (sub === 6) {
             tampilPemesanan(pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
-        } else if (sub === 3 || sub === 4 || sub === 7 || sub === 8 || sub === 9) { // fitur lain belum dibuat
-            console.log("Fitur belum tersedia");
+        } else if (sub === 7) {
+            ubahPemesanan(kId, kHarga, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
+        } else if (sub === 8) {
+            hapusPemesanan(kId, kTrs, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
+        } else if (sub === 9) {
+            cariPemesanan(pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
         } else if (sub !== 0) { // selain 0 sampai 9
             console.log("Pilihan tidak tersedia");
         }
