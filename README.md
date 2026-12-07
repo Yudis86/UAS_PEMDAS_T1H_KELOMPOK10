@@ -14,5 +14,5 @@
 # Cara Menjalankan Program
 1. Install dependencies:
 ```bash
-npx tsx src /main.ts
+npx tsx src/main.ts
 ```
