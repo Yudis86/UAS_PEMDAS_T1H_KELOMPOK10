@@ -1,31 +1,35 @@
-// File: cariKost.ts
-// Fitur: Cari Kost berdasarkan nama atau lokasi (Penyewa, menu 1)
 
-import { bacaInput, bacaAngka } from "./input";
-import { mengandung, tampilSatuKost } from "./util";
+// File: cariKost.ts
+// Fitur: Cari Kost berdasarkan nama atau lokasi (Penyewa, menu 2)
+
+import { bacaInput } from "./input";
+import { cetakJudul, mengandung, tampilTabelKost } from "./util";
 
 export function cariKost(
     kId: string[], kNama: string[], kLok: string[], kHarga: number[],
-    kTipe: string[], kFas: string[], kJml: number[], kTrs: number[], n: number[]
+    kJml: number[], kTrs: number[], n: number[]
 ): void {
-    console.log("Cari berdasarkan: 1. Nama kost  2. Lokasi");
-    const mode: number = bacaAngka("Pilihan:");
-    const kata: string = bacaInput("Masukkan kata kunci:");
-    let jumlahHasil: number = 0; // penghitung hasil pencarian
+    cetakJudul("CARI KOST");
+    const kata: string = bacaInput("Ketik nama kost atau lokasi:");
+
+    if (kata === "") {
+        console.log("Kata kunci tidak boleh kosong. Pilih menu 1 untuk melihat semua kost.");
+        return;
+    }
+
+    const daftar: number[] = [];
+
     for (let i = 0; i < n[0]!; i++) {
-        let cocok: boolean = false;
-        if (mode === 1) { // cari pada nama kost
-            cocok = mengandung(kNama[i]!, kata);
-        } else { // selain 1, cari pada lokasi
-            cocok = mengandung(kLok[i]!, kata);
-        }
-        if (cocok === true) {
-            tampilSatuKost(i, kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs);
-            jumlahHasil = jumlahHasil + 1;
+        if (mengandung(kNama[i]!, kata) === true || mengandung(kLok[i]!, kata) === true) {
+            daftar.push(i);
         }
     }
-    if (jumlahHasil === 0) {
-        console.log("Kost tidak ditemukan");
+
+    if (daftar.length === 0) {
+        console.log('Kost dengan kata "' + kata + '" tidak ditemukan.');
+        console.log("Coba kata lain, atau pilih menu 1 untuk melihat semua kost.");
+    } else {
+        tampilTabelKost(daftar, kId, kNama, kLok, kHarga, kJml, kTrs);
+        console.log("Ditemukan " + daftar.length + " kost.");
     }
-    console.log("Jumlah hasil pencarian: " + jumlahHasil);
 }

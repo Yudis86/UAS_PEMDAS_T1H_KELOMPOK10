@@ -1,7 +1,9 @@
 // File: menuPenyewa.ts
-// Submenu Penyewa Kost (pilihan 0 sampai 4)
+// Submenu Penyewa Kost (pilihan 0 sampai 5)
 
 import { bacaAngka } from "./input";
+import { cetakJudul } from "./util";
+import { tampilKostPenyewa } from "./tampilKostPenyewa";
 import { cariKost } from "./cariKost";
 import { filterHargaKost } from "./filterHargaKost";
 import { lihatDetail } from "./lihatDetail";
@@ -15,23 +17,27 @@ export function menuPenyewa(
 ): void {
     let sub: number = -1;
     while (sub !== 0) {
-        console.log("\n--- MENU PENYEWA KOST ---");
-        console.log("1. Cari kost (nama atau lokasi)");
-        console.log("2. Filter harga kost");
-        console.log("3. Lihat detail berdasarkan ID");
-        console.log("4. Pesan kamar kost");
-        console.log("0. Kembali");
-        sub = bacaAngka("Masukkan pilihan:");
+        cetakJudul("MENU PENYEWA KOST");
+        console.log("  [1] Lihat semua kost");
+        console.log("  [2] Cari kost (nama / lokasi)");
+        console.log("  [3] Filter berdasarkan harga");
+        console.log("  [4] Lihat detail kost");
+        console.log("  [5] Pesan kamar kost");
+        console.log("  [0] Kembali ke menu utama");
+        console.log("----------------------------------------------");
+        sub = bacaAngka("Pilih menu:");
         if (sub === 1) {
-            cariKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
+            tampilKostPenyewa(kId, kNama, kLok, kHarga, kJml, kTrs, n);
         } else if (sub === 2) {
-            filterHargaKost(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, n);
+            cariKost(kId, kNama, kLok, kHarga, kJml, kTrs, n);
         } else if (sub === 3) {
-            lihatDetail(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
+            filterHargaKost(kId, kNama, kLok, kHarga, kJml, kTrs, n);
         } else if (sub === 4) {
+            lihatDetail(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
+        } else if (sub === 5) {
             tambahPemesanan(kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus, n);
         } else if (sub !== 0) {
-            console.log("Pilihan tidak tersedia");
+            console.log("Pilihan tidak tersedia, pilih angka 0 sampai 5.");
         }
     }
 }

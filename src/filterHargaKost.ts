@@ -1,32 +1,34 @@
 // File: filterHargaKost.ts
-// Fitur: Filter Harga Kost (Penyewa, menu 2)
+// Fitur: Filter Harga Kost (Penyewa, menu 3)
 
 import { bacaAngka } from "./input";
-import { tampilSatuKost } from "./util";
+import { cetakJudul, tampilTabelKost } from "./util";
 
 export function filterHargaKost(
     kId: string[], kNama: string[], kLok: string[], kHarga: number[],
-    kTipe: string[], kFas: string[], kJml: number[], kTrs: number[], n: number[]
+    kJml: number[], kTrs: number[], n: number[]
 ): void {
+    cetakJudul("FILTER HARGA KOST");
     let hargaMin: number = 0, hargaMax: number = 0;
     let valid: boolean = false;
     while (valid === false) { // ulangi sampai rentang harga valid
-        hargaMin = bacaAngka("Masukkan harga minimum:");
-        hargaMax = bacaAngka("Masukkan harga maksimum:");
+        hargaMin = bacaAngka("Harga minimum (Rp):");
+        hargaMax = bacaAngka("Harga maksimum (Rp):");
         valid = hargaMin >= 0 && hargaMax >= hargaMin;
         if (valid === false) {
-            console.log("Nilai harga tidak valid, silakan masukkan kembali");
+            console.log("Harga tidak valid (maksimum harus lebih besar dari minimum). Coba lagi.");
         }
     }
-    let jumlahHasil: number = 0;
+    const daftar: number[] = []; // indeks kost dalam rentang harga
     for (let i = 0; i < n[0]!; i++) {
-        if (kHarga[i]! >= hargaMin && kHarga[i]! <= hargaMax) { // harga dalam rentang
-            tampilSatuKost(i, kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs);
-            jumlahHasil = jumlahHasil + 1;
+        if (kHarga[i]! >= hargaMin && kHarga[i]! <= hargaMax) {
+            daftar.push(i);
         }
     }
-    if (jumlahHasil === 0) {
-        console.log("Kost tidak ditemukan");
+    if (daftar.length === 0) {
+        console.log("Tidak ada kost pada rentang harga tersebut.");
+    } else {
+        tampilTabelKost(daftar, kId, kNama, kLok, kHarga, kJml, kTrs);
+        console.log("Ditemukan " + daftar.length + " kost.");
     }
-    console.log("Jumlah hasil pencarian: " + jumlahHasil);
 }

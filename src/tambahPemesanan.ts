@@ -1,8 +1,8 @@
 // File: tambahPemesanan.ts
-// Fitur: Pesan Kamar Kost / Tambah Data Pemesanan (Penyewa, menu 4)
+// Fitur: Pesan Kamar Kost / Tambah Data Pemesanan (Penyewa, menu 5)
 
 import { bacaInput, bacaAngka } from "./input";
-import { cariIndeksKost, tampilSatuKost, tampilSatuPesan } from "./util";
+import { cariIndeksKost, cetakJudul, rupiah, tampilSatuKost, tampilSatuPesan, tampilTabelKost } from "./util";
 
 export function tambahPemesanan(
     kId: string[], kNama: string[], kLok: string[], kHarga: number[],
@@ -10,18 +10,19 @@ export function tambahPemesanan(
     pId: string[], pNama: string[], pHp: string[], pKost: string[],
     pDur: number[], pTgl: string[], pTotal: number[], pStatus: boolean[], n: number[]
 ): void {
-    let adaKamar: boolean = false; // penanda ada kost dengan kamar kosong
-    console.log("=== DAFTAR KOST TERSEDIA ===");
-    for (let i = 0; i < n[0]; i++) { // tampilkan hanya kost yang kamarnya tersedia
-        if (kTrs[i] > 0) {
-            tampilSatuKost(i, kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs);
-            adaKamar = true;
+    cetakJudul("PESAN KAMAR KOST");
+    const tersedia: number[] = []; // indeks kost yang masih punya kamar kosong
+    for (let i = 0; i < n[0]!; i++) {
+        if (kTrs[i]! > 0) {
+            tersedia.push(i);
         }
     }
-    if (adaKamar === false) {
+    if (tersedia.length === 0) {
         console.log("Belum ada kost dengan kamar tersedia");
         return;
     }
+    console.log("Kost dengan kamar tersedia:");
+    tampilTabelKost(tersedia, kId, kNama, kLok, kHarga, kJml, kTrs);
     const idCari: string = bacaInput("Masukkan ID kost yang ingin dipesan:");
     const idx: number = cariIndeksKost(idCari, kId, n);
     if (idx === -1) {
@@ -29,11 +30,11 @@ export function tambahPemesanan(
         return;
     }
     tampilSatuKost(idx, kId, kNama, kLok, kHarga, kTipe, kFas, kJml, kTrs);
-    if (kTrs[idx] <= 0) { // kamar habis, pemesanan ditolak
+    if (kTrs[idx]! <= 0) { // kamar habis, pemesanan ditolak
         console.log("Kamar tidak tersedia, tidak dapat dipesan");
         return;
     }
-    if (n[1] >= 50) { // kapasitas array pemesanan penuh
+    if (n[1]! >= 50) { // kapasitas array pemesanan penuh
         console.log("Kapasitas data pemesanan penuh");
         return;
     }
@@ -50,7 +51,7 @@ export function tambahPemesanan(
             console.log("Data tidak valid, silakan perbaiki input");
         }
     }
-    const k: number = n[1]; // posisi kosong berikutnya pada array pemesanan
+    const k: number = n[1]!; // posisi kosong berikutnya pada array pemesanan
     const idBaru: string = "P" + n[3]; // ID pemesanan unik
     pId[k] = idBaru;
     pNama[k] = nama;
@@ -58,11 +59,12 @@ export function tambahPemesanan(
     pKost[k] = idCari;
     pDur[k] = durasi;
     pTgl[k] = tanggal;
-    pTotal[k] = kHarga[idx] * durasi; // total = harga per bulan x durasi sewa
+    pTotal[k] = kHarga[idx]! * durasi; // total = harga per bulan x durasi sewa
     pStatus[k] = true; // pemesanan baru berstatus aktif
-    kTrs[idx] = kTrs[idx] - 1; // kamar tersedia berkurang satu
-    n[1] = n[1] + 1; // jumlah pemesanan bertambah
-    n[3] = n[3] + 1; // penghitung ID pemesanan naik
-    console.log("Pemesanan berhasil!");
+    kTrs[idx] = kTrs[idx]! - 1; // kamar tersedia berkurang satu
+    n[1] = n[1]! + 1; // jumlah pemesanan bertambah
+    n[3] = n[3]! + 1; // penghitung ID pemesanan naik
+    console.log("");
+    console.log("Pemesanan berhasil! Total biaya " + rupiah(pTotal[k]!) + " untuk " + durasi + " bulan.");
     tampilSatuPesan(k, pId, pNama, pHp, pKost, pDur, pTgl, pTotal, pStatus);
 }

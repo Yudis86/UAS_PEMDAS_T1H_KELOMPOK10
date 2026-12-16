@@ -1,6 +1,6 @@
 // File: util.ts
 // Fungsi-fungsi pendukung sesuai flowchart: kecil, mengandung, cariIndeksKost,
-// cariIndeksPesan, tampilSatuKost, tampilSatuPesan
+// cariIndeksPesan, tampilSatuKost, tampilSatuPesan, serta fungsi tampilan (judul, tabel)
 
 // mengubah teks menjadi huruf kecil tanpa memakai toLowerCase()
 export function kecil(teks: string): string {
@@ -63,37 +63,109 @@ export function cariIndeksPesan(idCari: string, pId: string[], n: number[]): num
     return idx;
 }
 
-// menampilkan satu data kost pada indeks i
+// ===== FUNGSI TAMPILAN =====
+
+// mencetak judul dengan garis pembatas
+export function cetakJudul(teks: string): void {
+    console.log("");
+    console.log("==============================================");
+    console.log("   " + teks);
+    console.log("==============================================");
+}
+
+// mengubah angka menjadi format rupiah, contoh 650000 menjadi Rp 650.000
+export function rupiah(angka: number): string {
+    const s: string = String(Math.round(angka)); // angka dalam bentuk teks
+    let hasil: string = ""; // penampung hasil
+    let hitung: number = 0; // penghitung digit
+    for (let i = s.length - 1; i >= 0; i--) { // telusuri dari digit paling kanan
+        hasil = s[i]! + hasil; // tambahkan digit di depan hasil
+        hitung = hitung + 1;
+        if (hitung % 3 === 0 && i > 0) { // setiap 3 digit beri titik
+            hasil = "." + hasil;
+        }
+    }
+    return "Rp " + hasil;
+}
+
+// menambah spasi di kanan agar teks selebar "lebar"; teks terlalu panjang dipotong
+export function rataKiri(teks: string, lebar: number): string {
+    let hasil: string = teks;
+    if (hasil.length > lebar) { // terlalu panjang, potong dan beri tanda ..
+        hasil = hasil.substring(0, lebar - 2) + "..";
+    }
+    while (hasil.length < lebar) { // tambah spasi di kanan
+        hasil = hasil + " ";
+    }
+    return hasil;
+}
+
+// menambah spasi di kiri agar teks selebar "lebar" (rata kanan)
+export function rataKanan(teks: string, lebar: number): string {
+    let hasil: string = teks;
+    while (hasil.length < lebar) { // tambah spasi di kiri
+        hasil = " " + hasil;
+    }
+    return hasil;
+}
+
+// mencetak garis pemisah tabel kost
+function garisTabel(): void {
+    console.log("+-----+------+--------------------+--------------------+----------------+---------+");
+}
+
+// menampilkan beberapa kost (berdasarkan daftar indeks) dalam bentuk tabel
+export function tampilTabelKost(
+    daftar: number[], kId: string[], kNama: string[], kLok: string[],
+    kHarga: number[], kJml: number[], kTrs: number[]
+): void {
+    garisTabel();
+    console.log("| " + rataKanan("No", 3) + " | " + rataKiri("ID", 4) + " | " + rataKiri("Nama Kost", 18) +
+        " | " + rataKiri("Lokasi", 18) + " | " + rataKiri("Harga/bulan", 14) + " | " + rataKiri("Kamar", 7) + " |");
+    garisTabel();
+    for (let no = 0; no < daftar.length; no++) { // cetak satu baris untuk tiap kost
+        const i: number = daftar[no]!; // indeks kost pada array
+        let kamar: string = kTrs[i]! + "/" + kJml[i]!; // sisa / total kamar
+        if (kTrs[i]! <= 0) { // tidak ada kamar kosong
+            kamar = "Penuh";
+        }
+        console.log("| " + rataKanan(String(no + 1), 3) + " | " + rataKiri(kId[i]!, 4) + " | " + rataKiri(kNama[i]!, 18) +
+            " | " + rataKiri(kLok[i]!, 18) + " | " + rataKiri(rupiah(kHarga[i]!), 14) + " | " + rataKiri(kamar, 7) + " |");
+    }
+    garisTabel();
+}
+
+// menampilkan satu data kost pada indeks i (tampilan kartu)
 export function tampilSatuKost(
     i: number, kId: string[], kNama: string[], kLok: string[], kHarga: number[],
     kTipe: string[], kFas: string[], kJml: number[], kTrs: number[]
 ): void {
-    console.log("ID Kost        : " + kId[i]);
-    console.log("Nama Kost      : " + kNama[i]);
-    console.log("Lokasi         : " + kLok[i]);
-    console.log("Harga per bulan: Rp " + kHarga[i]);
-    console.log("Tipe kamar     : " + kTipe[i]);
-    console.log("Fasilitas      : " + kFas[i]);
-    console.log("Kamar tersedia : " + kTrs[i] + " dari " + kJml[i]);
-    console.log("--------------------");
+    console.log("  +-- " + kId[i] + " ---------------------------------");
+    console.log("  |  Nama      : " + kNama[i]);
+    console.log("  |  Lokasi    : " + kLok[i]);
+    console.log("  |  Harga     : " + rupiah(kHarga[i]!) + " / bulan");
+    console.log("  |  Tipe      : " + kTipe[i]);
+    console.log("  |  Fasilitas : " + kFas[i]);
+    console.log("  |  Kamar     : " + kTrs[i] + " tersedia dari " + kJml[i]);
+    console.log("  +---------------------------------------");
 }
 
-// menampilkan satu data pemesanan pada indeks i
+// menampilkan satu data pemesanan pada indeks i (tampilan kartu)
 export function tampilSatuPesan(
     i: number, pId: string[], pNama: string[], pHp: string[], pKost: string[],
     pDur: number[], pTgl: string[], pTotal: number[], pStatus: boolean[]
 ): void {
-    console.log("ID Pemesanan  : " + pId[i]);
-    console.log("Nama pemesan  : " + pNama[i]);
-    console.log("No HP         : " + pHp[i]);
-    console.log("ID Kost       : " + pKost[i]);
-    console.log("Durasi sewa   : " + pDur[i] + " bulan");
-    console.log("Tanggal mulai : " + pTgl[i]);
-    console.log("Total harga   : Rp " + pTotal[i]);
-    if (pStatus[i] === true) { // status aktif
-        console.log("Status        : Aktif");
-    } else { // status tidak aktif
-        console.log("Status        : Tidak aktif");
+    let status: string = "Tidak aktif"; // teks status pemesanan
+    if (pStatus[i] === true) {
+        status = "Aktif";
     }
-    console.log("--------------------");
+    console.log("  +-- " + pId[i] + " ---------------------------------");
+    console.log("  |  Pemesan   : " + pNama[i]);
+    console.log("  |  No HP     : " + pHp[i]);
+    console.log("  |  ID Kost   : " + pKost[i]);
+    console.log("  |  Durasi    : " + pDur[i] + " bulan");
+    console.log("  |  Mulai     : " + pTgl[i]);
+    console.log("  |  Total     : " + rupiah(pTotal[i]!));
+    console.log("  |  Status    : " + status);
+    console.log("  +---------------------------------------");
 }
